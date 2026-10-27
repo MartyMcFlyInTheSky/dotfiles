@@ -173,20 +173,3 @@ if declare -F _fzf_complete >/dev/null 2>&1; then
 	complete -F _fzf_complete_mkwt mkwt
 	complete -F _fzf_complete_rmwt rmwt
 fi
-
-# __cmp_exec() {
-#     local selected=$(find "." -maxdepth 3 ! -type d -executable | fzf --query "$curr")
-#     if [[ -n "$selected" ]]; then
-#         COMPREPLY=("$selected")
-#     else
-#         COMPREPLY=()
-#     fi
-# }
-
-# Deal with empty completion differently
-# complete -F __cmp_exec -E
-
-# The -I specifier can only be used from bash 5.2 (https://stackoverflow.com/questions/79025685/bash-complete-i-invalid-option/79025820)
-# if [ "${BASH_VERSINFO[0]}" -ge 5 ] && [ "${BASH_VERSINFO[1]}" -ge 0 ]; then
-# 	complete -I -F __cmp_exec -o bashdefault
-# fi
