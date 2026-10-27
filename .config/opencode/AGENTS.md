@@ -50,6 +50,7 @@ Treat every existing plan as a hypothesis: before editing, ensure each proposed 
 
 ## Guardrails
 
+- For home dotfiles, use `conf <git-command>` (equivalent to `git --git-dir="$HOME/.myconfig" --work-tree="$HOME" <git-command>`); this repo has a separate Git directory and `$HOME` worktree. Stage explicit paths and keep commits scoped.
 - Never change Git branch destinations or upstream tracking configuration. If a push destination mismatch occurs, stop and notify me; do not repoint the branch.
 - **Separate mechanical and semantic changes.** Keep equivalent refactors apart from behavior changes whenever both can remain independently valid.
 - **Protect existing work.** Never revert, overwrite, stage, or commit unrelated changes.
