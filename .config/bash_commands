@@ -16,3 +16,4 @@ bash_command 'nmvli vpn down' 'nmcli connection down meteomatics'
 bash_command 'nmcli wired' "nmcli connection up 'Wired connection 1'"
 bash_command 'nmcli NahlasEmpire' 'nmcli connection up NahlasEmpire'
 bash_command 'format check' '~/dev/cpp-components/templates/clang_format_check/clang-format-check.sh'
+bash_command 'conf' 'conf status'
