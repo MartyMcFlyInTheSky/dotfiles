@@ -8,6 +8,7 @@
 ## Coding
 
 - Document critical code sections or sections that incurr significant cognitive or temporal overhead to parse.
+- Assume ripgrep (`rg`) is installed; prefer it over `grep` for searching.
 
 ## Python guidelines
 
