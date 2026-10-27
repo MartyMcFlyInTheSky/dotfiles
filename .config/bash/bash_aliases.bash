@@ -1,8 +1,6 @@
 # TODO:
 # - refactor(venv-toggle): Use the save and restore readline to show command so readline is not destoryed
 # - feat(venv-toggle): work with conda as well
-# - feat(task launcher): maybe allow enter to just paste command to command line (liked Ctrl-R does) and execute using f1, f2.. immediately
-# - fix(task_launcher): error when not in dev repo and trying to save metainfo -> where should metainfo even be stored?
 
 # shellcheck disable=SC2155
 #
@@ -154,116 +152,32 @@ copy_readline_osc52() {
 
 bind -x '"\e[99;6u": copy_readline_osc52'
 
-__select_task() {
-	# Start noevim as lua interpreter to extract json
-	local luafile="${XDG_CONFIG_HOME-~/.config}/nvim/init.lua"
-
-	# mapfile -d '' will terminate line at NULL byte by default
-	local lines
-	mapfile -d '' -t lines < <(
-		nvim --headless -u "$luafile" -l /dev/stdin <<'LUA'
-        local m = require("launcher")
-        local tasks, metainfo, i_sel = m.read_all_tasks()
-
-        -- Write selection as first item so we can easily parse it out
-        io.stdout:write(i_sel, '\0')
-
-        -- Write all tasks to stdout
-        for _, task in ipairs(tasks) do
-            io.stdout:write(task.type .. '#' .. task.label .. '#' .. task.command .. '#' .. vim.inspect(task) .. '\0') 
-        end
-LUA
-	)
-	# Get current selection
-	local i_sel=${lines[0]}
-
-	# fzf display tasks
-	# Map directly into array, since storing in bash variable drops the NULL-bytes
-	local fzf_out
-	mapfile -d '' -t fzf_out < <(
-		printf '%s\0' "${lines[@]:1}" | fzf --read0 --print0 --delimiter='#' \
-			--with-nth='{2}' --sync \
-			--bind "f1,f2,f3,enter:accept,start:pos($i_sel)" \
-			--expect "f1,f2,f3,enter" \
-			--height 40% --layout reverse --border \
-			--style 'minimal' \
-			--preview 'printf "%s" {4}'
-		# --color 'border:#aaaaaa,label:#cccccc' \
-		# --color 'preview-border:#9999cc,preview-label:#ccccff' \
-		# --color 'list-border:#669966,list-label:#99cc99' \
-		# --color 'input-border:#996666,input-label:#ffcccc' \
-		# --color 'header-border:#6699cc,header-label:#99ccff' \
-	)
-
-	local key="${fzf_out[0]}"
-
-	# Check if we even selected a task (can be aborted with Ctrl-c)
-	if [[ -z ${fzf_out[1]} ]]; then
-		return
-	fi
-
-	# Disect task into its fields. Can't use here-string since it adds newline
-	local fields
-	mapfile -d '#' -t fields < <(printf '%s' "${fzf_out[1]}")
-
-	# Write build task
-	TYPE="${fields[0]}" LABEL="${fields[1]%% <*>}" COMMAND="${fields[2]}" KEY="$key" \
-		nvim --headless -u "$luafile" -l /dev/stdin <<'LUA'
-        local m = require('launcher')
-
-        -- Reassemble task
-        local task = {
-            type    = vim.fn.getenv("TYPE"),
-            label   = vim.fn.getenv("LABEL"),
-            command = vim.fn.getenv("COMMAND"),
-        }
-        m.write_selection(task, vim.fn.getenv("KEY"))
-LUA
-
-	if [[ "$key" != "enter" ]]; then
-		return
-	fi
-
-	# Execute task
-	local command="${fields[2]}"
-	bash -c "$command"
+bash_command() {
+	printf '%s\0%s\0' "$1" "$2"
 }
 
-__launch_task() {
-	local how=$1
+__bash_command_complete() {
+	local -a entries=() candidates=()
+	local selected index i
 
-	# Start noevim as lua interpreter to extract json
-	local luafile="${XDG_CONFIG_HOME-~/.config}/nvim/init.lua"
-
-	# "$cfg/nvim/init_minimal.lua"
-	local fields
-	mapfile -d ',' -t fields < <(
-		HOW="$how" nvim --headless -u "$luafile" -l /dev/stdin <<'LUA'
-        local m = require("launcher")
-        local how = vim.fn.getenv("HOW")
-        local ok, meta = pcall(m.read_metainfo, '.vscode/task_meta.json')
-        if ok then
-            if meta[how] then
-                io.stdout:write(meta[how].type .. ',' ..  meta[how].label .. ',' .. meta[how].command) 
-            end
-        end
-LUA
+	# Source the registry in a clean child shell so its helper and entries stay local.
+	mapfile -d '' -t entries < <(
+		bash --noprofile --norc -c '
+			bash_command() { printf "%s\0%s\0" "$1" "$2"; }
+			. "$HOME/.config/bash_commands"
+		'
 	)
 
-	if [[ "${#fields[@]}" == 0 ]]; then
-		# Happens if no task was selected
-		echo "No build task selected"
-		return
-	fi
+	for ((i = 0; i < ${#entries[@]}; i += 2)); do
+		candidates+=("$((i / 2))"$'\t'"${entries[i]}")
+	done
 
-	# Execute task
-	local command="${fields[2]}"
-	bash -c "$command"
+	selected=$(printf '%s\n' "${candidates[@]}" | fzf --delimiter=$'\t' --with-nth=2.. --no-multi --prompt='command> ')
+	[[ -n "$selected" ]] || return
+
+	index=${selected%%$'\t'*}
+	COMPREPLY=("${entries[index * 2 + 1]}")
+	compopt -o noquote -o nospace
 }
 
-# Deal with empty completion differently
-complete -F __select_task -E
-# bind -x '"\C-g":"__select_task"'
-bind -x '"\eOP":"__launch_task f1"'
-bind -x '"\eOQ":"__launch_task f2"'
-bind -x '"\eOR":"__launch_task f3"'
+complete -F __bash_command_complete -E
