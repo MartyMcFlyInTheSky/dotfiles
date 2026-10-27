@@ -164,7 +164,7 @@ __bash_command_complete() {
 	mapfile -d '' -t entries < <(
 		bash --noprofile --norc -c '
 			bash_command() { printf "%s\0%s\0" "$1" "$2"; }
-			. "$HOME/.config/bash_commands"
+			. "$HOME/.config/bash/bash_commands.bash"
 		'
 	)
 
