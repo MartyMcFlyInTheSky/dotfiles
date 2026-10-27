@@ -21,3 +21,7 @@ git --git-dir="$HOME/.myconfig" --work-tree="$HOME" checkout master
 If checkout reports conflicts with files already in your home directory, back those files up and retry; do not force checkout. After checkout, start a new shell or run `source ~/.bashrc` to load the `conf` alias.
 
 This restores tracked configuration only. Install required applications separately, and transfer private keys and other secrets securely; they are not stored here.
+
+## Managing dotfiles
+
+The repo is initially cloned with `--bare`, then configured with `core.bare=false` and `$HOME` as its worktree; after setup, it is not technically bare. The `conf` alias is equivalent to `git --git-dir="$HOME/.myconfig" --work-tree="$HOME"`. Use it for dotfile Git operations, for example `conf status`, `conf add .config/bash/bash_aliases.bash`, and `conf commit`.
