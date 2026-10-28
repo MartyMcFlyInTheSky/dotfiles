@@ -15,6 +15,10 @@
 - **Use `Self` for self-referencing annotations.** Methods and classmethods returning their own class (alternate constructors, copy-like methods, `model_validator(mode="after")`, parameters of the same type) are annotated `-> Self` (`from typing import Self`), not with a quoted class name, so renames and subclasses stay correct. A quoted name stays only for a *different* class defined later in the module.
 - **Declare custom exceptions at the top of each module and raise them; do not return errors as values.** Each module defines the exceptions it raises right after its imports and constants, one class per distinct failure (a subclass per kind, not an error-kind enum plus a message). Callers use `try/except`, with the narrowest type, instead of checking an `error` field or a `T | Error` return. Group related failures under a shared base so callers catch one type, and derive from a built-in (`ValueError`) only where a framework requires it (pydantic validators).
 
+### Call-chain ordering
+
+- **Define Python helpers before their callers and entrypoints after their callees.** Arrange functions so following a call from a lower (later) definition leads upward through the module; preserve class/type declaration dependencies and avoid arbitrary reshuffling where there is no clear call chain.
+
 ## Formatting
 
 - Avoid unrelated formatting or style changes. Intentional formatter-only changes require a separate `style(...): ...` commit after verifying formatter scope.
