@@ -9,6 +9,7 @@
 
 - Document critical code sections or sections that incurr significant cognitive or temporal overhead to parse.
 - Assume ripgrep (`rg`) is installed; prefer it over `grep` for searching.
+- For new simple CLI apps, start the README with one idiomatic end-to-end workflow, then give each subcommand a short subsection with a one-sentence purpose and copy-pasteable `uv run <command>` example.
 
 ## Python guidelines
 
