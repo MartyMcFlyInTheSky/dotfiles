@@ -48,6 +48,10 @@
 - After commits inspect `git show --stat --name-only HEAD`.
 - Commit namespace must match paths: `ai(graph): ...` allows only `graphify-out/**`; use `ai(...)` for agent/skill workflows and agent-only `AGENTS.md` changes.
 
+### Commit Identity
+
+- Do not change or override the configured commit author unless the user explicitly asks.
+
 Never implement whole code change first, then extract planned commits from aggregate diff through partial staging or cherry-picking. Sequential atomic commits may intentionally touch same lines; final state loses intermediate states, making post-hoc partitioning unreliable or impossible.
 
 ### Commit Plan Gate
