@@ -21,3 +21,5 @@
 	enabled = false
 [core]
 	excludesfile = /home/sbeer/.gitignore
+[diff]
+	tool = nvimdiff
