@@ -1,5 +1,4 @@
 local wezterm = require('wezterm')
-local path = require('path')
 local act = wezterm.action
 local config = {}
 local io = require('io')
@@ -89,7 +88,7 @@ local function load_domains_from_json(filepath)
             name = jd.name,
             remote_address = jd.remote_address,
             username = jd.username,
-            remote_wezterm_path = path:new(jd.remote_path):join('.local'):join('bin'):join('wezterm'):to_string(),
+            remote_wezterm_path = jd.remote_path:gsub('/+$', '') .. '/.local/bin/wezterm',
         }
         table.insert(domains, d)
     end
