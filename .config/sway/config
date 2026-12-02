@@ -1,5 +1,8 @@
 include /etc/sway/config
 
+# Keep the packaged defaults without starting the packaged bar.
+bar bar-0 swaybar_command /usr/bin/true
+
 # Override the packaged wallpaper for every output, including hot-plugged displays.
 output * bg ~/.local/share/backgrounds/sway.jpg fill #1A170E
 
