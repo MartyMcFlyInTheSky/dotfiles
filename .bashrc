@@ -143,11 +143,11 @@ __parse_git_branch() {
 	git branch 2>/dev/null | sed -e '/^[^*]/d' -e "s/* \(.*\)/ $icon \1/"
 }
 
-# Right-aligned clock
+# Right-aligned status
 __rclock() {
-  # what to show (plain text length matters)
-  local template=$1
-  local text=$2
+  # Measure the plain text, not the version with color escapes.
+  local text=$1
+  local text_colored=$2
 
   # terminal width; Bash keeps $COLUMNS up to date on resize
   local cols=${COLUMNS:-$(tput cols)}
@@ -157,7 +157,6 @@ __rclock() {
   (( col < 1 )) && col=1
 
   # save cursor, move to target column in current row, print, restore cursor
-  local text_colored=$(printf "$template" "$text")
   printf '\e7\e[%dG%s\e8' "$col" "$text_colored"
 }
 
@@ -180,6 +179,7 @@ __c_gray=(128 128 128)
 
 # Static elements
 __ps_rclock="$(__fg_rgb ${__c_gray[@]})%s${__crst}"
+__ps_battery_ac="$(__fg_rgb ${__c_light_yellow_green[@]})%s${__crst}"
 __ps_pyvenv="\e[7m$(__fg_rgb ${__c_topaz[@]})%s\e[27m${__crst}"
 __ps_arrwx="$(__fg_rgb ${__c_topaz[@]})$(__bg_rgb ${__c_dark_slate_blue[@]})${__crst}"
 __ps_cwd1="$(__fg_rgb 255 255 255)$(__bg_rgb ${__c_dark_slate_blue[@]}) \w ${__crst}"
@@ -194,7 +194,28 @@ __evaluate_ps1() {
 
     # PS1 dynamic elements
 
-    local rclock="$(__rclock "$__ps_rclock" "$(date '+%H:%M:%S')")"   # change format if you like
+    local clock right_text right_colored capacity ac_online battery battery_colored
+    clock=$(date '+%H:%M:%S')   # change format if you like
+    right_text=$clock
+    printf -v right_colored "$__ps_rclock" "$clock"
+
+    if [[ -r /sys/class/power_supply/BAT0/capacity ]] &&
+        read -r capacity < /sys/class/power_supply/BAT0/capacity &&
+        [[ $capacity =~ ^(100|[0-9]{1,2})$ ]]; then
+        printf -v battery '%3s%%' "$capacity"
+        printf -v right_colored "$__ps_rclock" " │ $clock"
+        # Green means plugged in, even when the battery isn't actively charging.
+        if [[ -r /sys/class/power_supply/AC/online ]] &&
+            read -r ac_online < /sys/class/power_supply/AC/online &&
+            [[ $ac_online == 1 ]]; then
+            printf -v battery_colored "$__ps_battery_ac" "$battery"
+        else
+            printf -v battery_colored "$__ps_rclock" "$battery"
+        fi
+        right_text="$battery │ $clock"
+        right_colored="$battery_colored$right_colored"
+    fi
+    local rclock="$(__rclock "$right_text" "$right_colored")"
 
     # Redefine prompt color if last command failed
     if [[ "$exitcode" != 0 ]]; then
