@@ -179,12 +179,6 @@ else
     # Disable CAPSLOCK, remap to VoidSymbol
     setxkbmap -option caps:none
 
-	ssh-add ~/.ssh/private_github
-	ssh-add ~/.ssh/gitlab_private
-    ssh-add ~/.ssh/beerberry
-	ssh-add ~/.ssh/mm_gitlab
-    ssh-add ~/.ssh/mm_hosts
-
 	eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 
     # Source node manager
