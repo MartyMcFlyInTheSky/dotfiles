@@ -113,7 +113,11 @@ return {
 
             require("dap.loader").setup(dap)
 
-            require("dap.ext.vscode").json_decode = require("json5").parse
+            -- Keep DAP usable before the optional JSON5 native module is built.
+            local has_json5, json5 = pcall(require, "json5")
+            if has_json5 then
+                require("dap.ext.vscode").json_decode = json5.parse
+            end
 
             dap.listeners.after.event_initialized["dapui_config"] = function()
                 require("dapui").open()

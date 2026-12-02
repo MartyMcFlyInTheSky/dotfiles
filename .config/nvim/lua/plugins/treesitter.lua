@@ -53,8 +53,7 @@ return {
 
             -- Incremental selection (builtin nvim feature via nvim-treesitter queries)
             vim.keymap.set("n", "U", function()
-                vim.cmd("normal! V")
-                require("nvim-treesitter.incremental_selection").init_selection()
+                vim.treesitter.select("parent")
             end, { desc = "TS: start incremental selection" })
 
             -- ── textobjects: select ──────────────────────────────────────────

@@ -9,8 +9,8 @@ return {
         },
         opts = {
             filesystem = {
-                -- NOTE: If we activate this opencode will not work correctly since we always switch the cwd and it can't find the instance
-                bind_to_cwd = false, -- true creates a 2-way binding between vim's cwd and neo-tree's root
+                -- Browsing in Neo-tree should not change Neovim's working directory.
+                bind_to_cwd = false,
                 -- cwd_target = {
                 --     sidebar = "global",   -- sidebar is when position = left or right
                 --     current = "global" -- . changes global cwd

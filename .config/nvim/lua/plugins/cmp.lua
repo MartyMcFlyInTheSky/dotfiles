@@ -1,8 +1,7 @@
 return {
     { -- optional blink completion source for require statements and module annotations
         "saghen/blink.cmp",
-        commit = "f85eb62",
-        build = 'cargo build --release',
+        version = "1.*", -- Upstream recommends the stable series while v2 is in development.
         event = "InsertEnter",
         dependencies = {
             { "folke/lazydev.nvim" },  -- optional: provides snippets for the snippet source
