@@ -11,9 +11,9 @@ input type:keyboard {
     xkb_layout ch
 }
 
-# Keep the packaged bindings and use WezTerm for the default terminal shortcut.
+# Open WezTerm in the focused local pane's directory when available.
 unbindsym $mod+Return
-bindsym $mod+Return exec wezterm start
+bindsym $mod+Return exec python3 "${XDG_CONFIG_HOME:-$HOME/.config}/sway/launch-terminal.py"
 
 # Change the current layout with Super+b/v; Shift sets the next split.
 bindsym --no-warn $mod+b layout splith
