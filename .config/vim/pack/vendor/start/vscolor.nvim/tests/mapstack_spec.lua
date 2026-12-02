@@ -1,0 +1,5 @@
+describe("color", function()
+    it("an be required", function()
+        require("color")
+    end)
+end)
