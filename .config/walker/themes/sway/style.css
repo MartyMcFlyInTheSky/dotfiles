@@ -12,7 +12,8 @@
   font-size: 14px;
   color: @text;
   background: @panel;
-  border: 1px solid alpha(@accent, 0.45);
+  /* Match the focused 3 px border in ~/.config/sway/config. */
+  border: 3px solid @accent;
   border-radius: 12px;
   padding: 12px;
 }
