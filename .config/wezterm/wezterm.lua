@@ -672,7 +672,7 @@ config.mouse_bindings = {
 
 -- Font settings
 config.font = wezterm.font_with_fallback {
-    { family = "DroidSansMNerdFont", weight = "Regular" },
+    { family = "JetBrainsMono Nerd Font Mono", weight = "Regular" },
     'monospace',
     -- 'Phosphor',
     -- 'Koulen',
