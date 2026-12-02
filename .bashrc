@@ -36,10 +36,10 @@ function vim() {
 }
 export -f vim
 
-export VISUAL="nvr_worktree"
+export VISUAL="nvim"
 export EDITOR="$VISUAL"
 export SYSTEMD_EDITOR="$VISUAL"
-export GIT_EDITOR="nvr_worktree --remote-wait-silent"
+export GIT_EDITOR="$VISUAL"
 
 # Display elapsed seconds until interrupted with Ctrl-C.
 timer() {
@@ -109,9 +109,6 @@ if ! shopt -oq posix; then
 	fi
 fi
 
-# butterfingers integration
-eval "$(butterfingers init bash)"
-
 # zoxide integration
 eval "$(zoxide init bash)"
 
@@ -151,35 +148,12 @@ for __bashrc_snippet in "$MY_HOME"/.bashrc.d/[!.]*.bash "$MY_HOME"/.bashrc.d/.*.
 done
 unset __bashrc_snippet
 
-# Conda init for current shell depending on if we're in remote or local context
 if [[ -n "${SSH_CONNECTION}" ]]; then
-	echo "SSH_CONNECTION is set to ${SSH_CONNECTION}"
-
-	# Also ssh should use the repo's config file
+	# Use the repo's SSH config in remote shells.
 	alias ssh="ssh -F ${MY_HOME}/.ssh/config"
-
-	# >>> conda initialize >>>
-	# !! Contents within this block are managed by 'conda init' !!
-	__conda_setup="$('/home/process/software/miniconda3/bin/conda' 'shell.bash' 'hook' 2>/dev/null)"
-	if [ $? -eq 0 ]; then
-		eval "$__conda_setup"
-	else
-		if [ -f "/home/process/software/miniconda3/etc/profile.d/conda.sh" ]; then
-			. "/home/process/software/miniconda3/etc/profile.d/conda.sh"
-		else
-			export PATH="/home/process/software/miniconda3/bin:$PATH"
-		fi
-	fi
-	unset __conda_setup
-	# <<< conda initialize <<<
 else
     # Disable software flow control XON/XOFF
     stty -ixon
-
-    # Disable CAPSLOCK, remap to VoidSymbol
-    setxkbmap -option caps:none
-
-	eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 
     # Source node manager
     export NVM_DIR="$HOME/.config/nvm"

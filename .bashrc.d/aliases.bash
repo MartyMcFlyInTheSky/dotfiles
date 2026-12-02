@@ -120,8 +120,6 @@ bind '"\C-^":"\204cd - >/dev/null\n\201"'
 
 bind '"\C-x\C-i":"pushd "'
 bind '"\C-x\C-f":"find . -type f -iname \""'
-bind '"\C-xb":"\204bf ls\n\201"'
-bind -x '"\C-xn":"nvr_worktree"'
 bind -x '"\C-xl":"lg"'
 bind -x '"\C-xo":"opencode"'
 
