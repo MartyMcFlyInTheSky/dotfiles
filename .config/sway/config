@@ -3,6 +3,9 @@ include /etc/sway/config
 # Override the packaged wallpaper for every output, including hot-plugged displays.
 output * bg ~/.local/share/backgrounds/sway.jpg fill #1A170E
 
+# Keep the font family in sync with ~/.config/wezterm/wezterm.lua.
+font pango:JetBrainsMono Nerd Font Mono 10
+
 input type:keyboard {
     xkb_model pc105
     xkb_layout ch

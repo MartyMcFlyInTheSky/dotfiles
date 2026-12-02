@@ -671,6 +671,7 @@ config.mouse_bindings = {
 }
 
 -- Font settings
+-- Keep the font family in sync with ~/.config/sway/config.
 config.font = wezterm.font_with_fallback {
     { family = "JetBrainsMono Nerd Font Mono", weight = "Regular" },
     'monospace',
