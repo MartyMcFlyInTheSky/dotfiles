@@ -36,6 +36,11 @@ function vim() {
 }
 export -f vim
 
+export VISUAL="nvr_worktree"
+export EDITOR="$VISUAL"
+export SYSTEMD_EDITOR="$VISUAL"
+export GIT_EDITOR="nvr_worktree --remote-wait-silent"
+
 # Display elapsed seconds until interrupted with Ctrl-C.
 timer() {
     local start=$(date +%s)

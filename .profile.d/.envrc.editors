@@ -1,4 +1,0 @@
-export VISUAL="nvr_worktree"
-export EDITOR="$VISUAL"
-export SYSTEMD_EDITOR="$VISUAL"
-export GIT_EDITOR="nvr_worktree --remote-wait-silent"
