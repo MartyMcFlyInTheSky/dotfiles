@@ -319,10 +319,10 @@ call s:hi("markdownCode", "NONE", s:attributeblue, "NONE", "NONE", "NONE")
 call s:hi("markdownCodeDelimiter", "NONE", s:salmon, "NONE", "NONE", "NONE")
 call s:hi("markdownError", "NONE", s:fontgray, "NONE", "NONE", "NONE") " Disable errors as they are somehow broken
 
-" Json clear horrible red highlight
-syntax clear jsonCommentError
-syntax clear jsonNoQuotesError
-syntax clear jsonStringSQError
+" Suppress these JSON warning colors even before a JSON buffer is loaded.
+highlight! link jsonCommentError Normal
+highlight! link jsonNoQuotesError Normal
+highlight! link jsonStringSQError Normal
 
 " Treesitter highlight groups for neovim
 
