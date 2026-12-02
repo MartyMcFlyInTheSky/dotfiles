@@ -1,0 +1,11 @@
+theme = "sway"
+hide_quick_activation = true
+hide_action_hints = true
+
+[placeholders]
+default = { input = "Search apps…", list = "No matching apps" }
+
+[providers]
+default = ["desktopapplications"]
+empty = ["desktopapplications"]
+max_results = 8

@@ -1,0 +1,54 @@
+@define-color panel #1a170e;
+@define-color text #b3bbe5;
+@define-color accent #defd83;
+
+* {
+  all: unset;
+}
+
+.box-wrapper {
+  /* Match the font in ~/.config/sway/config and ~/.config/wezterm/wezterm.lua. */
+  font-family: "JetBrainsMono Nerd Font Mono", monospace;
+  font-size: 14px;
+  color: @text;
+  background: @panel;
+  border: 1px solid alpha(@accent, 0.45);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.input {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: alpha(@text, 0.1);
+  caret-color: @accent;
+}
+
+.input selection {
+  background: alpha(@accent, 0.25);
+}
+
+.input placeholder,
+.item-subtext,
+.placeholder {
+  opacity: 0.65;
+}
+
+.item-box {
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+child:selected .item-box,
+row:selected .item-box {
+  color: @accent;
+  background: alpha(@accent, 0.15);
+}
+
+.normal-icons {
+  -gtk-icon-size: 16px;
+}
+
+.large-icons {
+  -gtk-icon-size: 24px;
+}

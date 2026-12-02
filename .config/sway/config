@@ -18,6 +18,10 @@ input type:keyboard {
 unbindsym $mod+Return
 bindsym $mod+Return exec python3 "${XDG_CONFIG_HOME:-$HOME/.config}/sway/launch-terminal.py"
 
+# Start the app-search backend on demand, then open the compact Walker picker.
+bindsym --no-warn $mod+d exec systemctl --user start elephant.service && \
+    exec env PATH="$HOME/.local/bin:$PATH" walker --width 520 --height 380 --minwidth 1 --maxwidth 494
+
 # Change the current layout with Super+b/v; Shift sets the next split.
 bindsym --no-warn $mod+b layout splith
 bindsym --no-warn $mod+v layout splitv

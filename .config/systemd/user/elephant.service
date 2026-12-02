@@ -1,0 +1,6 @@
+[Unit]
+Description=Elephant launcher backend
+
+[Service]
+ExecStart=%h/.local/bin/elephant
+Restart=on-failure
