@@ -13,11 +13,24 @@ local function reload_workspace(bufnr)
   end
 end
 
+local function find_nightly_rustfmt()
+    if vim.fn.executable("rustup") == 1 then
+        local path = vim.trim(vim.fn.system({ "rustup", "which", "--toolchain", "nightly", "rustfmt" }))
+        if vim.v.shell_error == 0 and vim.fn.executable(path) == 1 then
+            return path
+        end
+    end
+end
+
 -- vim.print("vim.g.loaded_rustaceanvim check in config = " .. vim.inspect(vim.g.loaded_rustaceanvim))
 vim.g.rustaceanvim = function()
+    local nightly_rustfmt = find_nightly_rustfmt()
     return {
         -- LSP configuration
         server = {
+            cmd = { "rust-analyzer" },
+            -- Keep rust-analyzer's built-in formatter path so it passes the selected lines.
+            cmd_env = nightly_rustfmt and { RUSTFMT = nightly_rustfmt },
             on_attach = function(client, bufnr)
                 -- you can also put keymaps in here
                 -- supports rust-analyzer's grouping
@@ -37,6 +50,9 @@ vim.g.rustaceanvim = function()
                 ['rust-analyzer'] = {
                     cargo = {
                         allTargets = true,
+                    },
+                    rustfmt = nightly_rustfmt and {
+                        rangeFormatting = { enable = true },
                     },
                 },
             },
