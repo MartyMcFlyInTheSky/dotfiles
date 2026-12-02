@@ -7,7 +7,7 @@
 # ----- Aliases -----
 
 # Quick open aliases
-alias ba="vim ~/.bash_aliases"
+alias ba="vim ~/.bashrc.d/aliases.bash"
 alias brc="vim ~/.bashrc"
 alias hist="history | tail -20"
 alias hists="history | cut -d ' ' -f 6-"
@@ -160,13 +160,8 @@ __bash_command_complete() {
 	local -a entries=() candidates=()
 	local selected index i
 
-	# Source the registry in a clean child shell so its helper and entries stay local.
-	mapfile -d '' -t entries < <(
-		bash --noprofile --norc -c '
-			bash_command() { printf "%s\0%s\0" "$1" "$2"; }
-			. "$HOME/.config/bash/bash_commands.bash"
-		'
-	)
+	# Generate registry records only when the picker runs.
+	mapfile -d '' -t entries < <(__bash_command_entries)
 
 	for ((i = 0; i < ${#entries[@]}; i += 2)); do
 		candidates+=("$((i / 2))"$'\t'"${entries[i]}")

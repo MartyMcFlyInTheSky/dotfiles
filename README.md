@@ -24,4 +24,6 @@ This restores tracked configuration only. Install required applications separate
 
 ## Managing dotfiles
 
-The repo is initially cloned with `--bare`, then configured with `core.bare=false` and `$HOME` as its worktree; after setup, it is not technically bare. The `conf` alias is equivalent to `git --git-dir="$HOME/.myconfig" --work-tree="$HOME"`. Use it for dotfile Git operations, for example `conf status`, `conf add .config/bash/bash_aliases.bash`, and `conf commit`.
+The repo is initially cloned with `--bare`, then configured with `core.bare=false` and `$HOME` as its worktree; after setup, it is not technically bare. The `conf` alias is equivalent to `git --git-dir="$HOME/.myconfig" --work-tree="$HOME"`. Use it for dotfile Git operations, for example `conf status`, `conf add .bashrc.d/aliases.bash`, and `conf commit`.
+
+Interactive Bash loads `*.bash` snippets, including hidden files, from `~/.bashrc.d/`. Keep snippets independent of load order. Put local secrets in `~/.bashrc.d/.bash_secrets.bash`; Git ignores that file.

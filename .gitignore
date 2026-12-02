@@ -15,3 +15,4 @@ HANDOFF*
 .puzzle-pieces
 tmp
 review*
+/.bashrc.d/.bash_secrets.bash

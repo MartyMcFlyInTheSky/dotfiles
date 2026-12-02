@@ -49,11 +49,6 @@ fi
 
 . "$HOME/.cargo/env"
 
-# Read secrets
-if [ -f "$HOME/.bash_secrets" ]; then
-	. "$HOME/.bash_secrets"
-fi
-
 # This takes way shorter than installing the whole nvm environment
 export PATH="/home/sbeer/.config/nvm/versions/node/v22.12.0/bin:$PATH"
 
