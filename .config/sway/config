@@ -91,6 +91,12 @@ client.focused_inactive #444444 #2e3440    #cccccc #2e3440   #2e3440
 client.unfocused        #333333 #1e1e1e    #aaaaaa #1e1e1e   #1e1e1e
 client.urgent           #900000 #900000    #ffffff #900000   #900000
 
+# Slack uses app_id on Wayland; keep the i3 classes for Xwayland.
+assign [class="^pgadmin4$"] workspace number 8
+assign [app_id="^slack$"] workspace number 9
+assign [class="(?i)^slack$"] workspace number 9
+assign [class="^obsidian$"] workspace number 10
+
 exec mako
 exec /usr/libexec/polkit-mate-authentication-agent-1
 
