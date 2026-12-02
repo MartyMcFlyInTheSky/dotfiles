@@ -16,3 +16,5 @@ HANDOFF*
 tmp
 review*
 /.bashrc.d/.bash_secrets.bash
+/.profile.d/.envrc.private
+/.profile.d/.envrc.mm
