@@ -1,1 +1,0 @@
-../dev/nomad-config/.envrc
