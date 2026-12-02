@@ -7,16 +7,8 @@ case $- in *i*) ;;
 *) return ;;
 esac
 
-# Follow xdg standard paths
-# https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html
-SCRIPT_PATH=$(dirname $(realpath -s "$BASH_SOURCE[0]"))
-export MY_HOME="$SCRIPT_PATH"
-echo "Proprietary .bashrc: Setting xdg home to ${MY_HOME}"
-export XDG_CONFIG_HOME=$MY_HOME/.config
-export XDG_DATA_HOME=$MY_HOME/.local/share
-export XDG_CACHE_HOME=$MY_HOME/.cache
-export XDG_STATE_HOME=$MY_HOME/.local/state
-# export XDG_RUNTIME_DIR=$MY_HOME/.local/share # This is needed for wezterm daemon pid file allocation
+# Find snippets relative to this rc file, including when Bash uses --rcfile.
+MY_HOME=$(dirname "$(realpath -s "${BASH_SOURCE[0]}")")
 
 # check the window size after each command and, if necessary,
 # update the values of LINES and COLUMNS.
