@@ -17,12 +17,8 @@
   "mcp": {
     "servers": {
       "context7": {
-        "type": "local",
-        "command": [
-          "npx",
-          "-y",
-          "@upstash/context7-mcp"
-        ],
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp/oauth",
         "disabled": false
       },
       "atlassian-rovo": {
