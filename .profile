@@ -52,9 +52,6 @@ fi
 # This takes way shorter than installing the whole nvm environment
 export PATH="/home/sbeer/.config/nvm/versions/node/v22.12.0/bin:$PATH"
 
-# mm
-export SSH_KEY_MM=~/.ssh/mm_gitlab
-
 # Do this before conda
 export PATH="/home/sbeer/anaconda3/bin:$PATH"
 
