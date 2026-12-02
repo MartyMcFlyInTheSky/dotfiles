@@ -66,7 +66,9 @@ endif
 
 " Set theme if installed
 set background=dark
-silent! colorscheme vscolor
+if index(getcompletion('vscolor', 'color'), 'vscolor') >= 0
+    colorscheme vscolor
+endif
 
 " Vim will display absolute number at cursor and relative numbers otherwise
 " if both settings are set together (https://stackoverflow.com/a/19033976/11770390)
