@@ -22,6 +22,10 @@
 
 - **Define Python helpers before their callers and entrypoints after their callees.** Arrange functions so following a call from a lower (later) definition leads upward through the module; preserve class/type declaration dependencies and avoid arbitrary reshuffling where there is no clear call chain.
 
+## Rust guidelines
+
+- **Default dependencies:** `anyhow`, `thiserror`, and `clap` are pre-approved when applicable. Prefer `anyhow` for application error handling, `thiserror` for typed errors, and `clap` for CLI argument parsing. Add only the crates the project needs.
+
 ## Formatting
 
 - Avoid unrelated formatting or style changes. Intentional formatter-only changes require a separate `style(...): ...` commit after verifying formatter scope.
