@@ -1,4 +1,5 @@
 theme = "sway"
+force_keyboard_focus = true
 hide_quick_activation = true
 hide_action_hints = true
 
