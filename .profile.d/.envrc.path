@@ -1,0 +1,49 @@
+# Keep the login paths in one place. Interactive tool hooks may prepend later.
+# sbx and Pi
+export PATH="$HOME/.docker/sbx/bin:$PATH"
+if [ -z "${SSH_CONNECTION:-}" ]; then
+    export PATH="$PATH:/opt/nvim-linux64/bin"
+fi
+export PATH="$HOME/.local/share/pi-node/node-v22.23.1-linux-x64/bin:$PATH"
+
+# Include the user's private bin directories if they exist.
+if [ -d "$HOME/bin" ]; then
+    PATH="$HOME/bin:$PATH"
+fi
+if [ -d "$HOME/.local/bin" ]; then
+    PATH="$HOME/.local/bin:$PATH"
+fi
+
+# Set espressif paths
+if [ -d "$HOME/esp/esp-idf" ] && [ -d "$HOME/.espressif" ]; then
+    export PATH="$PATH:$IDF_PATH:$IDF_TOOLS_PATH"
+    export IDF_PATH="$HOME/esp/esp-idf"
+    export IDF_TOOLS_PATH="$HOME/.espressif"
+fi
+
+# Set pgadmin paths
+if [ -d "/usr/pgadmin4/bin" ]; then
+    export PATH="$PATH:/usr/pgadmin4/bin"
+fi
+
+# Set go paths
+if [ -d "/usr/local/go/bin" ]; then
+    export PATH="$PATH:/usr/local/go/bin"
+fi
+if __profile_gopath=$(go env GOPATH 2>/dev/null) && [ -n "$__profile_gopath" ]; then
+    export PATH="$__profile_gopath/bin:$PATH"
+fi
+unset __profile_gopath
+
+if [ -r "$HOME/.cargo/env" ]; then
+    . "$HOME/.cargo/env"
+fi
+
+# This takes way shorter than installing the whole nvm environment
+export PATH="$HOME/.config/nvm/versions/node/v22.12.0/bin:$PATH"
+
+# Do this before conda
+export PATH="$HOME/anaconda3/bin:$PATH"
+
+# opencode
+export PATH="$HOME/.opencode/bin:$PATH"

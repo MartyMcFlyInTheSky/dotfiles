@@ -135,7 +135,6 @@ eval "$(fzf --bash)"
 # eval "$(docker completion bash)"
 
 # sbx integration
-export PATH="$HOME/.docker/sbx/bin:$PATH"
 # eval "$(sbx completion bash)"
 
 
@@ -181,8 +180,6 @@ else
 	ssh-add ~/.ssh/mm_gitlab
     ssh-add ~/.ssh/mm_hosts
 
-	export PATH="$PATH:/opt/nvim-linux64/bin"
-
 	eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 
     # Source node manager
@@ -190,9 +187,6 @@ else
     [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"                   # This loads nvm
     [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion" # This loads nvm bash_completion
 fi
-
-# Pi
-export PATH="/home/sbeer/.local/share/pi-node/node-v22.23.1-linux-x64/bin:$PATH"
 
 # Change directory to the repository selected in LazyGit after exit.
 unalias lg 2>/dev/null || true
