@@ -1,0 +1,10 @@
+# Match the font and palette in ~/.config/wezterm/wezterm.lua.
+font=JetBrainsMono Nerd Font Mono 10
+background-color=#1A170EE6
+text-color=#B3BBE5
+
+# Match the focused Sway border and the corner radius in Walker's Sway theme.
+border-color=#DEFD83
+border-size=3
+border-radius=12
+padding=10
