@@ -1,0 +1,19 @@
+include /etc/sway/config
+
+input type:keyboard {
+    xkb_model pc105
+    xkb_layout ch
+}
+
+# Keep the packaged bindings and use WezTerm for the default terminal shortcut.
+unbindsym $mod+Return
+bindsym $mod+Return exec wezterm start
+
+exec mako
+exec /usr/libexec/polkit-mate-authentication-agent-1
+
+# Wait for the lock before letting logind suspend the laptop.
+exec swayidle -w \
+    timeout 300 'swaylock -f' \
+    before-sleep 'swaylock -f' \
+    lock 'swaylock -f'
