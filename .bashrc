@@ -198,20 +198,11 @@ else
 
 	eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 
-	# Source nomad environment
-	source /home/sbeer/dev/nomad-config/.envrc
-
     # Source node manager
     export NVM_DIR="$HOME/.config/nvm"
     [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"                   # This loads nvm
     [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion" # This loads nvm bash_completion
 fi
-
-# nomad-config envrc
-if [ -f "/home/sbeer/dev/nomad-config/.envrc" ]; then
-  . "/home/sbeer/dev/nomad-config/.envrc"
-fi
-# nomad-config envrc
 
 # Pi
 export PATH="/home/sbeer/.local/share/pi-node/node-v22.23.1-linux-x64/bin:$PATH"
