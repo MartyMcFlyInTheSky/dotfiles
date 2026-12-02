@@ -26,6 +26,6 @@ This restores tracked configuration only. Install required applications separate
 
 The repo is initially cloned with `--bare`, then configured with `core.bare=false` and `$HOME` as its worktree; after setup, it is not technically bare. The `conf` alias is equivalent to `git --git-dir="$HOME/.myconfig" --work-tree="$HOME"`. Use it for dotfile Git operations, for example `conf status`, `conf add .bashrc.d/aliases.bash`, and `conf commit`.
 
-Login shells that read `~/.profile` load readable files from `~/.profile.d/`, including hidden files. Keep these snippets compatible with POSIX `sh`. Put local secrets in `~/.profile.d/.envrc.private` and `~/.profile.d/.envrc.mm`; Git ignores both files.
+Login shells that read `~/.profile` load readable files from `~/.profile.d/`, including hidden files. Keep these snippets compatible with POSIX `sh`. Put local secrets in `~/.profile.d/.envrc.secrets` and local Meteomatics settings in `~/.profile.d/.envrc.mm`; Git ignores both files.
 
 Interactive Bash loads `*.bash` snippets, including hidden files, from `~/.bashrc.d/`. Keep these snippets independent of load order.
