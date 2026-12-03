@@ -1,0 +1,20 @@
+# Install as /etc/greetd/config.toml on the Mandara Login host.
+[terminal]
+# The VT to run the greeter on. Can be "next", "current" or a number
+# designating the VT.
+vt = 7
+
+# The default session, also known as the greeter.
+[default_session]
+
+# `agreety` is the bundled agetty/login-lookalike. You can replace `/bin/sh`
+# with whatever you want started, such as `sway`.
+# greetd builds a fresh PAM environment; set the XKB defaults at Cage launch.
+command = "/usr/local/lib/mandara/mandara-greeter greeter handoff -- /usr/bin/env XKB_DEFAULT_LAYOUT=ch XKB_DEFAULT_MODEL=pc105 cage -s -m last -- /usr/local/lib/mandara/mandara-greeter greeter"
+# if using wlgreet
+#command = "sway --config /etc/greetd/sway-config"
+
+# The user to run the command as. The privileges this user must have depends
+# on the greeter. A graphical greeter may for example require the user to be
+# in the `video` group.
+user = "_greetd"
