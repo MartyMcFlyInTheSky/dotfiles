@@ -104,6 +104,7 @@ for_window [app_id="^wdisplays$"] floating enable
 
 exec mako
 exec /usr/libexec/polkit-mate-authentication-agent-1
+exec nm-applet
 
 # Wait for the lock before letting logind suspend the laptop.
 # Use the stock locker if the effects build cannot capture or start.
