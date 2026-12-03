@@ -4,6 +4,9 @@ local config = {}
 local io = require('io')
 local os = require('os')
 
+-- Use XWayland on Sway to avoid native Wayland disconnects on monitor hotplug.
+config.enable_wayland = false
+
 local DOMAINS_JSON_FILE = "/home/sbeer/.local/state/rs/statusfile.lock"
 
 -- if current_domain then
