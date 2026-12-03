@@ -109,6 +109,8 @@ assign [app_id="^slack$"] workspace number 9
 assign [class="(?i)^slack$"] workspace number 9
 assign [class="^obsidian$"] workspace number 10
 
+for_window [app_id="^wdisplays$"] floating enable
+
 exec mako
 exec /usr/libexec/polkit-mate-authentication-agent-1
 
