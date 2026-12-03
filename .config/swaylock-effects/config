@@ -5,7 +5,7 @@ effect-blur=7x5
 effect-vignette=0.65:0.25
 color=1a170e
 
-# Match Walker's ring color and Mako's translucent panel.
+# Use Walker's lime for keypresses and keep the idle ring subdued.
 indicator
 clock
 timestr=%H:%M
@@ -13,13 +13,13 @@ datestr=%a %d %b
 font=JetBrainsMono Nerd Font Mono
 font-size=24
 indicator-radius=83
-indicator-thickness=3
-inside-color=1a170ee6
-inside-clear-color=1a170ee6
-inside-ver-color=1a170ee6
-inside-wrong-color=1a170ee6
-ring-color=defd83
-ring-clear-color=defd83
+indicator-thickness=7
+inside-color=1a170ef2
+inside-clear-color=1a170ef2
+inside-ver-color=1a170ef2
+inside-wrong-color=1a170ef2
+ring-color=413a29
+ring-clear-color=413a29
 ring-ver-color=b3bbe5
 ring-wrong-color=d77b77
 key-hl-color=defd83
