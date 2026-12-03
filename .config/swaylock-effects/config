@@ -1,0 +1,33 @@
+# Blur each display's lock-time snapshot.
+screenshots
+effect-scale=0.4
+effect-blur=7x5
+effect-vignette=0.65:0.25
+color=1a170e
+
+# Match Walker's ring color and Mako's translucent panel.
+indicator
+clock
+timestr=%H:%M
+datestr=%a %d %b
+font=JetBrainsMono Nerd Font Mono
+font-size=24
+indicator-radius=83
+indicator-thickness=3
+inside-color=1a170ee6
+inside-clear-color=1a170ee6
+inside-ver-color=1a170ee6
+inside-wrong-color=1a170ee6
+ring-color=defd83
+ring-clear-color=defd83
+ring-ver-color=b3bbe5
+ring-wrong-color=d77b77
+key-hl-color=defd83
+bs-hl-color=d77b77
+line-uses-inside
+separator-color=00000000
+text-color=b3bbe5
+text-clear-color=b3bbe5
+text-ver-color=b3bbe5
+text-wrong-color=d77b77
+ignore-empty-password

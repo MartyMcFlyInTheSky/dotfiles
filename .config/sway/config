@@ -106,7 +106,9 @@ exec mako
 exec /usr/libexec/polkit-mate-authentication-agent-1
 
 # Wait for the lock before letting logind suspend the laptop.
+# Use the stock locker if the effects build cannot capture or start.
+set $locker OMP_NUM_THREADS=4 "$HOME/.local/bin/swaylock-effects" -f -C "${XDG_CONFIG_HOME:-$HOME/.config}/swaylock-effects/config" || /usr/bin/swaylock -f -C /dev/null -c 1a170e
 exec swayidle -w \
-    timeout 300 'swaylock -f' \
-    before-sleep 'swaylock -f' \
-    lock 'swaylock -f'
+    timeout 300 '$locker' \
+    before-sleep '$locker' \
+    lock '$locker'
