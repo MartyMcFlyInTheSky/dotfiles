@@ -1,0 +1,23 @@
+{
+  "version": 3,
+  "skills": {
+    "gh": {
+      "source": "cli/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cli/cli.git",
+      "skillPath": "skills/gh/SKILL.md",
+      "skillFolderHash": "cc6ec4740cd90d35fdec0bb125ccbd5ad38e98e0",
+      "installedAt": "2026-07-08T05:49:16Z",
+      "updatedAt": "2026-07-08T05:49:16Z"
+    },
+    "gh-skill": {
+      "source": "cli/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cli/cli.git",
+      "skillPath": "skills/gh-skill/SKILL.md",
+      "skillFolderHash": "a209a7ed2e72622b245a6bcb2dc2711a2ea5fb6b",
+      "installedAt": "2026-07-08T05:49:16Z",
+      "updatedAt": "2026-07-08T05:49:16Z"
+    }
+  }
+}
