@@ -7,6 +7,7 @@ local os = require('os')
 -- Use XWayland on Sway to avoid native Wayland disconnects on monitor hotplug.
 config.enable_wayland = false
 
+local lazygit_path = os.getenv("HOME") .. "/.local/bin/lazygit"
 local DOMAINS_JSON_FILE = "/home/sbeer/.local/state/rs/statusfile.lock"
 
 -- if current_domain then
@@ -330,10 +331,8 @@ wezterm.on('toggle-lazygit', function(window, pane)
         local cwd_uri = pane:get_current_working_dir()
         window:perform_action(
             act.SpawnCommandInNewTab {
-                args = { 'bash', '-lc', '/home/linuxbrew/.linuxbrew/bin/lazygit' },
-                set_environment_variables = {
-                    PWD = cwd_uri.file_path,
-                },
+                args = { lazygit_path },
+                cwd = cwd_uri.file_path,
             },
             pane
         )
@@ -417,9 +416,7 @@ config.keys = {
       key = "l",
       mods = "SUPER|CTRL",
       action = wezterm.action_callback(function(window, pane)
-        activate_or_spawn_global(window, pane, "lazygit", {
-          "/home/linuxbrew/.linuxbrew/bin/lazygit",
-        })
+        activate_or_spawn_global(window, pane, "lazygit", { lazygit_path })
       end),
     },
     -- NOTE: No Ctrl-f/b as this clashes with bash bindings
